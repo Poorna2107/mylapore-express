@@ -1,10 +1,24 @@
 
-// SHOPPING CART ARRAY
+// ==========================================
+// SHOPPING CART
+// ==========================================
 
-let cart = [];
+// Load previously saved cart from localStorage
+let cart = JSON.parse(localStorage.getItem("mylaporeCart")) || [];
 
 
+// ==========================================
+// SAVE CART
+// ==========================================
+
+function saveCart() {
+    localStorage.setItem("mylaporeCart", JSON.stringify(cart));
+}
+
+
+// ==========================================
 // ADD PRODUCTS TO CART
+// ==========================================
 
 function addToCart(name, price) {
 
@@ -27,11 +41,12 @@ function addToCart(name, price) {
     }
 
     updateCart();
-
 }
 
 
+// ==========================================
 // UPDATE CART DISPLAY
+// ==========================================
 
 function updateCart() {
 
@@ -85,20 +100,21 @@ function updateCart() {
 
     });
 
-
-    // UPDATE CART COUNT
-
+    // Update cart count
     document.getElementById("cart-count").textContent = totalItems;
 
-
-    // UPDATE TOTAL PRICE
-
+    // Update total price
     document.getElementById("cart-total").textContent = totalPrice;
+
+    // Save cart whenever it changes
+    saveCart();
 
 }
 
 
+// ==========================================
 // CHANGE PRODUCT QUANTITY
+// ==========================================
 
 function changeQuantity(index, change) {
 
@@ -113,8 +129,52 @@ function changeQuantity(index, change) {
     updateCart();
 
 }
-function openCart(){
+
+
+// ==========================================
+// OPEN SHOPPING CART
+// ==========================================
+
+function openCart() {
+
     document.getElementById("shopping-cart").scrollIntoView({
         behavior: "smooth"
-    })
+    });
+
 }
+
+
+// ==========================================
+// SEARCH PRODUCTS
+// ==========================================
+
+function searchProducts() {
+
+    let searchInput = document.getElementById("searchInput").value.toLowerCase();
+
+    let products = document.querySelectorAll(".product-card");
+
+    products.forEach(function(product) {
+
+        let productName = product.querySelector("h3").textContent.toLowerCase();
+
+        if (productName.includes(searchInput)) {
+
+            product.style.display = "block";
+
+        } else {
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// RESTORE CART WHEN WEBSITE OPENS
+// ==========================================
+
+updateCart();
