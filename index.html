@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mylapore Express</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            Mylapore Express
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="search-box">
+<input type="text" id="searchInput" placeholder="Search for food..." oninput="searchProducts()">    <button onclick="searchProducts()">Search</button>
+</div>
+
+        <div class="cart" onclick="openCart()">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Authentic South Indian Flavours</h1>
+
+            <p>
+                Experience the taste of tradition with delicious
+                homemade South Indian food.
+            </p>
+
+            <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+                Shop Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+
+        <h2>Explore Our Menu</h2>
+
+        <p class="category-description">
+            Discover your favourite South Indian dishes.
+        </p>
+
+        <div class="category-container">
+
+            <div class="category-card">
+                <div class="category-icon">🍚</div>
+                <h3>Rice</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥘</div>
+                <h3>Curries</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥞</div>
+                <h3>Breakfast</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍿</div>
+                <h3>Snacks</h3>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥣</div>
+                <h3>Sambar & Rasam</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products">
+
+        <h2>Our Best Sellers</h2>
+
+        <p class="product-description">
+            Taste the dishes everyone loves.
+        </p>
+
+        <div class="product-container">
+
+            <div class="product-card">
+
+                <img src="https://placehold.co/300x200?text=South+Indian+Meals" alt="South Indian Meals">
+
+                <div class="product-info">
+                    <h3>South Indian Meals</h3>
+                    <p>A delicious traditional meal.</p>
+                    <h4>₹199</h4>
+
+                    <button onclick="addToCart('South Indian Meals', 199)">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://placehold.co/300x200?text=Lemon+Rice" alt="Lemon Rice">
+
+                <div class="product-info">
+                    <h3>Lemon Rice</h3>
+                    <p>Fresh and flavourful rice.</p>
+                    <h4>₹99</h4>
+
+                    <button onclick="addToCart('Lemon Rice', 99)">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://placehold.co/300x200?text=Paneer+Curry" alt="Paneer Curry">
+
+                <div class="product-info">
+                    <h3>Paneer Curry</h3>
+                    <p>Rich and creamy curry.</p>
+                    <h4>₹149</h4>
+
+                    <button onclick="addToCart('Paneer Curry', 149)">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="https://placehold.co/300x200?text=Idli+Sambar" alt="Idli Sambar">
+
+                <div class="product-info">
+                    <h3>Idli Sambar</h3>
+                    <p>Soft idlis with hot sambar.</p>
+                    <h4>₹79</h4>
+
+                    <button onclick="addToCart('Idli Sambar', 79)">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="offer-banner">
+
+        <div class="offer-content">
+
+            <h2>Special Weekend Offer!</h2>
+
+            <p>
+                Enjoy delicious South Indian food.
+                Get 20% OFF on your first order!
+            </p>
+
+            <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+                Order Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOPPING CART -->
+    <section class="cart-section" id="shopping-cart">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" id="about">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2>Mylapore Express</h2>
+
+                <p>
+                    Bringing authentic South Indian flavours
+                    straight to your home.
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+
+            <div class="footer-contact" id="contact">
+
+                <h3>Contact Us</h3>
+
+                <p>Email: support@mylaporeexpress.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>India</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Mylapore Express. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
